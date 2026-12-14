@@ -4,7 +4,7 @@
 	"type": "phpbb-extension",
 	"description": "Allows users to bookmark individual posts and review them from the UCP.",
 	"homepage": "https://github.com/mundophpbb",
-	"version": "1.0.11",
+	"version": "1.0.12",
 	"keywords": [
 		"phpbb",
 		"extension",
