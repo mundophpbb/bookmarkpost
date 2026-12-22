@@ -1,0 +1,5 @@
+<li class="bookmarkpost-item">
+	<a href="{{ postrow.U_BOOKMARKPOST_TOGGLE }}" class="button button-icon-only bookmarkpost-toggle{% if postrow.S_BOOKMARKPOST_MARKED %} bookmarkpost-on{% endif %}" data-ajax="mundophpbb_bookmarkpost.toggle" title="{% if postrow.S_BOOKMARKPOST_MARKED %}{{ lang('BOOKMARKPOST_UNMARK') }}{% else %}{{ lang('BOOKMARKPOST_MARK') }}{% endif %}">
+		<i class="icon {% if postrow.S_BOOKMARKPOST_MARKED %}fa-star{% else %}fa-star-o{% endif %} fa-fw" aria-hidden="true"></i><span class="sr-only">{% if postrow.S_BOOKMARKPOST_MARKED %}{{ lang('BOOKMARKPOST_UNMARK') }}{% else %}{{ lang('BOOKMARKPOST_MARK') }}{% endif %}</span>
+	</a>
+</li>

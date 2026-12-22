@@ -1,0 +1,66 @@
+imports:
+    - { resource: parameters.yml }
+
+services:
+    mundophpbb.bookmarkpost.store:
+        class: mundophpbb\bookmarkpost\service\store
+        arguments:
+            - '@dbal.conn'
+            - '%mundophpbb.bookmarkpost.table.marks%'
+            - '%tables.posts%'
+            - '%tables.forums%'
+
+    mundophpbb.bookmarkpost.gatekeeper:
+        class: mundophpbb\bookmarkpost\service\gatekeeper
+        arguments:
+            - '@auth'
+            - '@dbal.conn'
+            - '@user'
+            - '@content.visibility'
+            - '%tables.posts%'
+            - '%tables.forums%'
+            - '%tables.forums_access%'
+
+    mundophpbb.bookmarkpost.urls:
+        class: mundophpbb\bookmarkpost\service\urls
+        arguments:
+            - '@controller.helper'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+
+    mundophpbb.bookmarkpost.controller.toggle:
+        class: mundophpbb\bookmarkpost\controller\toggle
+        arguments:
+            - '@controller.helper'
+            - '@language'
+            - '@request'
+            - '@user'
+            - '@mundophpbb.bookmarkpost.store'
+            - '@mundophpbb.bookmarkpost.gatekeeper'
+            - '@mundophpbb.bookmarkpost.urls'
+
+    mundophpbb.bookmarkpost.controller.ucp_list:
+        class: mundophpbb\bookmarkpost\controller\ucp_list
+        arguments:
+            - '@config'
+            - '@dbal.conn'
+            - '@language'
+            - '@pagination'
+            - '@request'
+            - '@template'
+            - '@user'
+            - '@mundophpbb.bookmarkpost.store'
+            - '@mundophpbb.bookmarkpost.gatekeeper'
+            - '@mundophpbb.bookmarkpost.urls'
+
+    mundophpbb.bookmarkpost.listener:
+        class: mundophpbb\bookmarkpost\event\listener
+        arguments:
+            - '@language'
+            - '@template'
+            - '@user'
+            - '@mundophpbb.bookmarkpost.store'
+            - '@mundophpbb.bookmarkpost.gatekeeper'
+            - '@mundophpbb.bookmarkpost.urls'
+        tags:
+            - { name: event.listener }

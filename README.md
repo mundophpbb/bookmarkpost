@@ -1,46 +1,34 @@
-# BookmarkPost
+# Bookmark Post
 
-Version: 1.0.12
+A phpBB 3.3 extension that lets members bookmark individual posts.
 
-Bookmark individual posts and manage saved posts from the User Control Panel.
-Includes English and Brazilian Portuguese translations and prosilver styling.
+- A star button on every post adds or removes the bookmark (with or without JavaScript).
+- User Control Panel > Overview > Post bookmarks lists the bookmarked posts, most recent first, and removes the ticked ones.
+- A star on the forum list and on the topic list shows where the member has bookmarked posts.
+- Bookmarks are private. Guests and search engine sessions have no bookmarks.
+- Languages: English and Brazilian Portuguese. Style: prosilver.
 
 ## Requirements
 
-- phpBB 3.3.x
-- PHP 7.1 or later, subject to the requirements of your phpBB release
+- phpBB 3.3.0 or later (3.3.x)
+- PHP 7.1.3 or later
 
 ## Installation
 
-1. Upload the contents of the bookmarkpost directory to
-   `ext/mundophpbb/bookmarkpost/` in your phpBB installation.
-2. Open Administration Control Panel > Customise > Manage extensions.
-3. Enable BookmarkPost and purge the phpBB cache.
+1. Copy the `mundophpbb/bookmarkpost` folder to `ext/mundophpbb/bookmarkpost` on your board.
+2. Go to ACP > Customise > Manage extensions and enable Bookmark Post.
 
-## Updating
+## Updating from 1.x
 
-1. Back up your extension files and database.
-2. Disable BookmarkPost without deleting its data.
-3. Replace the files in `ext/mundophpbb/bookmarkpost/` with this version.
-4. Enable the extension again and purge the phpBB cache.
+Version 2.0.0 is a new code base. Disable version 1.x (do not delete its data), delete the folder
+`ext/mundophpbb/bookmarkpost`, copy the new folder and enable the extension. The bookmarks saved by
+1.x are copied to the new table (`bookmarkpost_marks`) when the extension is enabled. The table of
+1.x (`post_bookmarks`) is not changed and can be dropped by hand afterwards.
 
-## Usage
+## Uninstalling
 
-Sign in and use the star next to the author and posting date to bookmark or
-unbookmark a post. Open User Control Panel > Overview > Post bookmarks to
-review saved posts and remove selected bookmarks. Indicators in forum and
-topic lists show bookmark counts.
+Disable the extension and, to remove its table and UCP page too, use "Delete data".
 
 ## License
 
-The supplied original code declares a proprietary SiteSplat license. See
-`license.txt`. This maintenance release does not change the original license.
-A license notice is not evidence of eligibility for the phpBB extension
-database; resolve the original license terms before submission.
-
-## Validation
-
-The supplied Workspace report could not run official EPV because proc_open()
-was disabled. Re-run Workspace validation and official EPV in an environment
-where it is available. A live phpBB installation is required for functional
-testing of bookmarks, UCP removal, and forum/topic indicators.
+[GNU General Public License, version 2](license.txt)

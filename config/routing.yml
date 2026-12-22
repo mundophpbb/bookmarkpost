@@ -1,0 +1,6 @@
+mundophpbb_bookmarkpost_toggle:
+    path: /bookmarkpost/{mode}/{post_id}
+    defaults: { _controller: mundophpbb.bookmarkpost.controller.toggle:handle }
+    requirements:
+        mode: add|remove
+        post_id: \d+

@@ -1,0 +1,6 @@
+{# prosilver leaves the button list out when the post has no button of its own #}
+{% if postrow.U_BOOKMARKPOST_TOGGLE and not S_IS_BOT and not definition.SHOW_POST_BUTTONS %}
+	<ul class="post-buttons">
+		{% include '@mundophpbb_bookmarkpost/bookmarkpost_button.html' %}
+	</ul>
+{% endif %}

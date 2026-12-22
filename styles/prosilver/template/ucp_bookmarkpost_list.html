@@ -1,0 +1,72 @@
+{% include 'ucp_header.html' %}
+
+<form id="bookmarkpost-list" method="post" action="{{ S_BOOKMARKPOST_ACTION }}">
+
+<h2>{{ lang('UCP_BOOKMARKPOST') }}</h2>
+
+<div class="panel">
+	<div class="inner">
+
+	<p>{{ lang('BOOKMARKPOST_LIST_EXPLAIN') }}</p>
+
+	{% if loops.bookmarkpost|length %}
+		<div class="action-bar bar-top">
+			<div class="pagination">
+				{{ BOOKMARKPOST_TOTAL }}
+				{% if loops.pagination|length %}
+					{% include 'pagination.html' %}
+				{% endif %}
+			</div>
+		</div>
+
+		<ul class="topiclist two-columns">
+			<li class="header">
+				<dl>
+					<dt><div class="list-inner">{{ lang('UCP_BOOKMARKPOST') }}</div></dt>
+					<dd class="mark">{{ lang('MARK') }}</dd>
+				</dl>
+			</li>
+		</ul>
+		<ul class="topiclist cplist two-columns bookmarkpost-list">
+			{% for row in loops.bookmarkpost %}
+			<li class="row{% if loop.index is even %} bg1{% else %} bg2{% endif %}">
+				<dl>
+					<dt>
+						<div class="list-inner">
+							<a href="{{ row.U_POST }}" class="topictitle">{{ row.SUBJECT }}</a><br />
+							{{ lang('POST_BY_AUTHOR') }} {{ row.AUTHOR }} &raquo; {{ row.POST_TIME }}
+							{{ lang('BOOKMARKPOST_IN_TOPIC_FORUM', row.TOPIC_TITLE, '<a href="' ~ row.U_FORUM ~ '">' ~ row.FORUM_NAME ~ '</a>') }}
+							<br /><span class="bookmarkpost-when">{{ lang('BOOKMARKPOST_MARKED_ON', row.MARK_TIME) }}</span>
+						</div>
+					</dt>
+					<dd class="mark"><input type="checkbox" name="mark[]" value="{{ row.POST_ID }}" id="bookmarkpost-{{ row.POST_ID }}" /><label class="sr-only" for="bookmarkpost-{{ row.POST_ID }}">{{ row.SUBJECT }}</label></dd>
+				</dl>
+			</li>
+			{% endfor %}
+		</ul>
+
+		<div class="action-bar bar-bottom">
+			<div class="pagination">
+				{{ BOOKMARKPOST_TOTAL }}
+				{% if loops.pagination|length %}
+					{% include 'pagination.html' %}
+				{% endif %}
+			</div>
+		</div>
+	{% else %}
+		<p><strong>{{ lang('BOOKMARKPOST_LIST_EMPTY') }}</strong></p>
+	{% endif %}
+
+	</div>
+</div>
+
+{% if loops.bookmarkpost|length %}
+	<fieldset class="display-actions">
+		<input type="submit" name="bookmarkpost_remove" value="{{ lang('BOOKMARKPOST_REMOVE_MARKED') }}" class="button2" />
+		<div><a href="#" onclick="marklist('bookmarkpost-list', 'mark', true); return false;">{{ lang('MARK_ALL') }}</a> &bull; <a href="#" onclick="marklist('bookmarkpost-list', 'mark', false); return false;">{{ lang('UNMARK_ALL') }}</a></div>
+	</fieldset>
+{% endif %}
+
+</form>
+
+{% include 'ucp_footer.html' %}

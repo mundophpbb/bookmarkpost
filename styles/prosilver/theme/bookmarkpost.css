@@ -1,0 +1,26 @@
+/**
+ * Bookmark Post. An extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2026 Mundo phpBB <https://mundophpbb.com.br>
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ */
+
+.bookmarkpost-toggle.bookmarkpost-on .icon,
+.bookmarkpost-toggle.bookmarkpost-on:hover .icon,
+.bookmarkpost-flag .icon {
+	color: #e6a400;
+}
+
+.bookmarkpost-flag {
+	margin-left: 3px;
+	cursor: help;
+}
+
+.bookmarkpost-flag-forum {
+	margin: 0 3px 0 0;
+}
+
+.bookmarkpost-when {
+	font-size: 0.9em;
+	opacity: 0.75;
+}
