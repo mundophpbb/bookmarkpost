@@ -1,2 +1,0 @@
-parameters:
-    mundophpbb.bookmarkpost.tables.post_bookmarks: '%core.table_prefix%post_bookmarks'
